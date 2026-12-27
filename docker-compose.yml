@@ -1,0 +1,76 @@
+name: sdupsl-labor
+
+services:
+  mysql:
+    image: container-registry.oracle.com/mysql/community-server:8.0
+    container_name: sdupsl-labor-mysql
+    restart: unless-stopped
+    ports:
+      - "${MYSQL_HOST_PORT:-13306}:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root123456}
+      MYSQL_ROOT_HOST: "%"
+      MYSQL_DATABASE: sdupsl_labor
+      TZ: Asia/Shanghai
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_general_ci
+      - --default-time-zone=+08:00
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./sql:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${MYSQL_ROOT_PASSWORD:-root123456}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7.2-alpine
+    container_name: sdupsl-labor-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    environment:
+      TZ: Asia/Shanghai
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  minio:
+    image: cgr.dev/chainguard/minio:latest
+    container_name: sdupsl-labor-minio
+    user: "0:0"
+    restart: unless-stopped
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin123}
+      TZ: Asia/Shanghai
+    command: server /data --console-address ":9001"
+    volumes:
+      - minio_data:/data
+
+  # 可选 Office 课件（PPT/PPTX/DOC/DOCX）在线预览服务；启动命令：docker compose --profile preview up -d
+  kkfileview:
+    image: keking/kkfileview:4.4.0
+    container_name: sdupsl-labor-kkfileview
+    profiles: ["preview"]
+    restart: unless-stopped
+    ports:
+      - "8012:8012"
+    environment:
+      TZ: Asia/Shanghai
+      KK_OFFICE_PREVIEW_TYPE: image
+
+volumes:
+  mysql_data:
+  redis_data:
+  minio_data:

@@ -1,0 +1,22 @@
+# IDE & OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Backend Maven
+backend/target/
+backend/logs/
+*.log
+
+# Frontend Node
+frontend/node_modules/
+frontend/dist/
+frontend/*.local
+
+# Docker local volumes if mounted locally
+.docker-data/
+
+# Local AI agent workspace skills cache
+.agents/

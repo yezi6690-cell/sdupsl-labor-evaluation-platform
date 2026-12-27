@@ -1,0 +1,18 @@
+spring:
+  datasource:
+    driver-class-name: org.h2.Driver
+    url: jdbc:h2:mem:sdupsl_labor_test;MODE=MySQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE
+    username: sa
+    password:
+
+sa-token:
+  token-name: Authorization
+  token-prefix: Bearer
+  is-log: false
+  is-print: false
+
+labor:
+  crawler:
+    schedule-enabled: false
+  lock:
+    mode: local

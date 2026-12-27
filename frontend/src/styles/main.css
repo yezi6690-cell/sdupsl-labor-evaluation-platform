@@ -1,0 +1,921 @@
+/* ==========================================================================
+   SDUPSL Labor Platform — 6 Signature Themes + Circular Clip-Path View Transition
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   共享语义状态与次级表面默认变量（亮色基线）
+   -------------------------------------------------------------------------- */
+:root {
+  --surface-elevated: rgba(255, 255, 255, 0.9);
+  --surface-tint: var(--el-color-primary-light-9);
+  --surface-tint-border: var(--el-color-primary-light-7);
+  --border-hairline: var(--border-outer);
+  --border-dashed: rgba(148, 163, 184, 0.36);
+
+  --status-ok-bg: rgba(16, 185, 129, 0.12);
+  --status-ok-border: rgba(16, 185, 129, 0.28);
+  --status-ok-text: #047857;
+
+  --status-warn-bg: rgba(245, 158, 11, 0.13);
+  --status-warn-border: rgba(245, 158, 11, 0.32);
+  --status-warn-text: #b45309;
+
+  --status-danger-bg: rgba(239, 68, 68, 0.1);
+  --status-danger-border: rgba(239, 68, 68, 0.28);
+  --status-danger-text: #b91c1c;
+
+  /* 教师专属红章点评框（亮色宣纸朱砂印鉴） */
+  --stamp-bg: linear-gradient(135deg, rgba(255, 244, 244, 0.95) 0%, rgba(254, 228, 228, 0.78) 100%);
+  --stamp-border: rgba(239, 68, 68, 0.3);
+  --stamp-accent: #dc2626;
+  --stamp-seal-bg: rgba(255, 255, 255, 0.88);
+  --stamp-title: #991b1b;
+  --stamp-text: #7f1d1d;
+  --stamp-time: #b91c1c;
+}
+
+/* --------------------------------------------------------------------------
+   1. 山政流金 · 皇家靛蓝 (Royal Sapphire & Burnished Gold — 默认经典冰晶旗舰)
+   -------------------------------------------------------------------------- */
+:root,
+html[data-aura='sapphire'] {
+  color-scheme: light;
+  --aura-primary: #2563eb;
+  --aura-primary-deep: #163a70;
+  --aura-secondary: #d4a853;
+  --aura-tertiary: #4f46e5;
+  --aura-btn-grad: linear-gradient(135deg, #2563eb 0%, #163a70 100%);
+  --aura-btn-text: #ffffff;
+  --aura-banner-grad: linear-gradient(135deg, #0d1e3d 0%, #1b3b73 58%, #244078 100%);
+  --aura-badge-grad: linear-gradient(140deg, #f3ce7a 0%, #b8862d 100%);
+  --aura-badge-text: #0b1324;
+  --aura-nav-active: linear-gradient(95deg, rgba(56, 189, 248, 0.28), rgba(99, 102, 241, 0.16));
+  --aura-nav-ring: rgba(125, 211, 252, 0.36);
+
+  --aura-orb-1: rgba(37, 99, 235, 0.22);
+  --aura-orb-2: rgba(212, 168, 83, 0.19);
+  --aura-orb-3: rgba(79, 70, 229, 0.16);
+  --aura-canvas-pattern: none;
+  --aura-canvas-size: 36px 36px;
+
+  --bg-app: #edf2fa;
+  --bg-surface: rgba(255, 255, 255, 0.8);
+  --bg-surface-strong: rgba(255, 255, 255, 0.95);
+  --bg-subtle: rgba(241, 245, 252, 0.84);
+  --surface-elevated: rgba(255, 255, 255, 0.92);
+  --sidebar-bg: rgba(10, 22, 46, 0.92);
+  --topbar-bg: rgba(255, 255, 255, 0.76);
+
+  --border-outer: rgba(148, 163, 184, 0.26);
+  --border-glow: rgba(37, 99, 235, 0.4);
+  --glass-blur: blur(22px) saturate(180%);
+  --glass-shadow:
+    0 10px 32px -8px rgba(15, 23, 42, 0.07),
+    0 2px 6px rgba(15, 23, 42, 0.03),
+    inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  --glass-shadow-hover:
+    0 18px 42px -10px rgba(37, 99, 235, 0.2),
+    0 4px 12px rgba(15, 23, 42, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --text-subtle: #94a3b8;
+
+  --sdupsl-navy: #0f213d;
+  --sdupsl-blue: #2563eb;
+  --sdupsl-gold: #d4a853;
+
+  --el-color-primary: #2563eb;
+  --el-color-primary-light-3: #4f82f0;
+  --el-color-primary-light-5: #7ba2f4;
+  --el-color-primary-light-7: #bfdbfe;
+  --el-color-primary-light-8: #dbeafe;
+  --el-color-primary-light-9: #eaf2ff;
+  --el-color-primary-dark-2: #1d4ed8;
+  --el-border-radius-base: 10px;
+  --van-primary-color: #2563eb;
+}
+
+/* --------------------------------------------------------------------------
+   2. 宋韵天青 · 温润宣纸 (Song Celadon & Warm Rice-Paper — 东方人文护眼拟纸)
+   -------------------------------------------------------------------------- */
+html[data-aura='celadon'] {
+  color-scheme: light;
+  --aura-primary: #1f6f6d;
+  --aura-primary-deep: #154e4d;
+  --aura-secondary: #c85a48;
+  --aura-tertiary: #529994;
+  --aura-btn-grad: linear-gradient(135deg, #257c79 0%, #165250 100%);
+  --aura-btn-text: #ffffff;
+  --aura-banner-grad: linear-gradient(135deg, #162b2c 0%, #1f4d4c 58%, #2e615e 100%);
+  --aura-badge-grad: linear-gradient(140deg, #e28473 0%, #b84835 100%);
+  --aura-badge-text: #fffaf5;
+  --aura-nav-active: linear-gradient(95deg, rgba(82, 183, 175, 0.28), rgba(200, 90, 72, 0.14));
+  --aura-nav-ring: rgba(126, 206, 198, 0.38);
+
+  --aura-orb-1: rgba(31, 111, 109, 0.18);
+  --aura-orb-2: rgba(200, 90, 72, 0.13);
+  --aura-orb-3: rgba(180, 152, 103, 0.18);
+  --aura-canvas-pattern:
+    radial-gradient(rgba(138, 118, 84, 0.08) 1px, transparent 0),
+    linear-gradient(rgba(160, 142, 110, 0.05) 1px, transparent 1px);
+  --aura-canvas-size: 24px 24px;
+
+  --bg-app: #f3eee3;
+  --bg-surface: rgba(252, 249, 242, 0.86);
+  --bg-surface-strong: rgba(254, 252, 247, 0.96);
+  --bg-subtle: rgba(242, 236, 224, 0.86);
+  --surface-elevated: rgba(254, 252, 246, 0.94);
+  --sidebar-bg: rgba(19, 36, 37, 0.93);
+  --topbar-bg: rgba(249, 245, 236, 0.82);
+
+  --border-outer: rgba(154, 140, 116, 0.3);
+  --border-glow: rgba(31, 111, 109, 0.38);
+  --glass-shadow:
+    0 10px 28px -8px rgba(56, 46, 30, 0.08),
+    inset 0 1px 0 rgba(255, 253, 248, 0.9);
+  --glass-shadow-hover:
+    0 18px 38px -10px rgba(31, 111, 109, 0.2),
+    inset 0 1px 0 rgba(255, 254, 250, 0.98);
+
+  --text-primary: #1e2827;
+  --text-secondary: #3f4e4c;
+  --text-muted: #6e7a75;
+  --text-subtle: #9aa39d;
+  --sdupsl-blue: #1f6f6d;
+  --sdupsl-gold: #c85a48;
+
+  --el-color-primary: #1f6f6d;
+  --el-color-primary-light-3: #4a9390;
+  --el-color-primary-light-5: #77b3b0;
+  --el-color-primary-light-7: #a9d1cf;
+  --el-color-primary-light-8: #c6e2e0;
+  --el-color-primary-light-9: #e4f0ee;
+  --el-color-primary-dark-2: #165452;
+  --van-primary-color: #1f6f6d;
+}
+
+/* --------------------------------------------------------------------------
+   3. 森屿青岚 · 极光翡翠 (Forest Mist & Aurora Emerald — 自然鲜氧水雾玻璃)
+   -------------------------------------------------------------------------- */
+html[data-aura='emerald'] {
+  color-scheme: light;
+  --aura-primary: #059669;
+  --aura-primary-deep: #065f46;
+  --aura-secondary: #06b6d4;
+  --aura-tertiary: #10b981;
+  --aura-btn-grad: linear-gradient(135deg, #10b981 0%, #059669 52%, #0284c7 100%);
+  --aura-btn-text: #ffffff;
+  --aura-banner-grad: linear-gradient(135deg, #072922 0%, #0b4f41 55%, #0e5a63 100%);
+  --aura-badge-grad: linear-gradient(140deg, #6ee7b7 0%, #059669 100%);
+  --aura-badge-text: #04241c;
+  --aura-nav-active: linear-gradient(95deg, rgba(16, 185, 129, 0.3), rgba(6, 182, 212, 0.18));
+  --aura-nav-ring: rgba(110, 231, 183, 0.4);
+
+  --aura-orb-1: rgba(16, 185, 129, 0.24);
+  --aura-orb-2: rgba(6, 182, 212, 0.22);
+  --aura-orb-3: rgba(132, 204, 22, 0.14);
+  --aura-canvas-pattern: radial-gradient(rgba(16, 185, 129, 0.08) 1px, transparent 0);
+  --aura-canvas-size: 30px 30px;
+
+  --bg-app: #e7f6f1;
+  --bg-surface: rgba(247, 255, 252, 0.8);
+  --bg-surface-strong: rgba(250, 255, 253, 0.95);
+  --bg-subtle: rgba(231, 247, 240, 0.84);
+  --surface-elevated: rgba(252, 255, 254, 0.94);
+  --sidebar-bg: rgba(7, 31, 26, 0.92);
+  --topbar-bg: rgba(244, 254, 250, 0.78);
+
+  --border-outer: rgba(110, 185, 162, 0.3);
+  --border-glow: rgba(16, 185, 129, 0.44);
+  --glass-shadow-hover:
+    0 18px 42px -10px rgba(5, 150, 105, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+
+  --text-primary: #07221c;
+  --text-secondary: #22473e;
+  --text-muted: #4d7369;
+  --text-subtle: #7fa399;
+  --sdupsl-blue: #059669;
+  --sdupsl-gold: #06b6d4;
+
+  --el-color-primary: #059669;
+  --el-color-primary-light-3: #34d399;
+  --el-color-primary-light-5: #6ee7b7;
+  --el-color-primary-light-7: #a7f3d0;
+  --el-color-primary-light-8: #d1fae5;
+  --el-color-primary-light-9: #e3f9ee;
+  --el-color-primary-dark-2: #047857;
+  --van-primary-color: #059669;
+}
+
+/* --------------------------------------------------------------------------
+   4. 暮云绯樱 · 霞光琥珀 (Twilight Rose & Sunset Amber — 浪漫暖霞丝绸柔光)
+   -------------------------------------------------------------------------- */
+html[data-aura='sakura'] {
+  color-scheme: light;
+  --aura-primary: #e11d48;
+  --aura-primary-deep: #9f1239;
+  --aura-secondary: #f59e0b;
+  --aura-tertiary: #a855f7;
+  --aura-btn-grad: linear-gradient(135deg, #e11d48 0%, #db2777 52%, #ea580c 100%);
+  --aura-btn-text: #ffffff;
+  --aura-banner-grad: linear-gradient(135deg, #2a1026 0%, #5c193d 55%, #7c2d36 100%);
+  --aura-badge-grad: linear-gradient(140deg, #fda4af 0%, #fb923c 100%);
+  --aura-badge-text: #2a0a18;
+  --aura-nav-active: linear-gradient(95deg, rgba(244, 63, 94, 0.3), rgba(245, 158, 11, 0.18));
+  --aura-nav-ring: rgba(253, 164, 175, 0.4);
+
+  --aura-orb-1: rgba(225, 29, 72, 0.19);
+  --aura-orb-2: rgba(245, 158, 11, 0.18);
+  --aura-orb-3: rgba(168, 85, 247, 0.18);
+  --aura-canvas-pattern: none;
+
+  --bg-app: #faf0f4;
+  --bg-surface: rgba(255, 250, 252, 0.82);
+  --bg-surface-strong: rgba(255, 252, 253, 0.96);
+  --bg-subtle: rgba(252, 239, 245, 0.84);
+  --surface-elevated: rgba(255, 252, 253, 0.94);
+  --sidebar-bg: rgba(31, 15, 30, 0.92);
+  --topbar-bg: rgba(255, 248, 251, 0.8);
+
+  --border-outer: rgba(216, 162, 182, 0.32);
+  --border-glow: rgba(225, 29, 72, 0.38);
+  --glass-shadow-hover:
+    0 18px 42px -10px rgba(225, 29, 72, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+
+  --text-primary: #24101c;
+  --text-secondary: #523043;
+  --text-muted: #825b70;
+  --text-subtle: #ad899c;
+  --sdupsl-blue: #e11d48;
+  --sdupsl-gold: #f59e0b;
+
+  --el-color-primary: #e11d48;
+  --el-color-primary-light-3: #f43f5e;
+  --el-color-primary-light-5: #fb7185;
+  --el-color-primary-light-7: #fda4af;
+  --el-color-primary-light-8: #fecdd3;
+  --el-color-primary-light-9: #ffe4e9;
+  --el-color-primary-dark-2: #be123c;
+  --van-primary-color: #e11d48;
+}
+
+/* --------------------------------------------------------------------------
+   5. 曜石黑金 · 午夜高定 (Obsidian Velvet & Liquid 24K Gold — 奢华黑金暗夜)
+   -------------------------------------------------------------------------- */
+html[data-aura='obsidian'] {
+  color-scheme: dark;
+  --aura-primary: #e5b95c;
+  --aura-primary-deep: #b8862d;
+  --aura-secondary: #f6d889;
+  --aura-tertiary: #d97706;
+  --aura-btn-grad: linear-gradient(135deg, #f6d889 0%, #d4a146 55%, #b37d24 100%);
+  --aura-btn-text: #0b0c10;
+  --aura-banner-grad: linear-gradient(135deg, #16141c 0%, #2b2113 55%, #191720 100%);
+  --aura-badge-grad: linear-gradient(140deg, #fae29f 0%, #b8862d 100%);
+  --aura-badge-text: #09090c;
+  --aura-nav-active: linear-gradient(95deg, rgba(229, 185, 92, 0.28), rgba(184, 134, 45, 0.1));
+  --aura-nav-ring: rgba(246, 216, 137, 0.42);
+
+  --aura-orb-1: rgba(229, 185, 92, 0.16);
+  --aura-orb-2: rgba(180, 118, 38, 0.14);
+  --aura-orb-3: rgba(148, 130, 98, 0.1);
+  --aura-canvas-pattern: radial-gradient(rgba(246, 216, 137, 0.06) 1px, transparent 0);
+  --aura-canvas-size: 32px 32px;
+
+  --bg-app: #0a0a0f;
+  --bg-surface: rgba(20, 20, 27, 0.86);
+  --bg-surface-strong: rgba(25, 25, 34, 0.96);
+  --bg-subtle: rgba(33, 32, 43, 0.82);
+  --surface-elevated: rgba(29, 29, 39, 0.92);
+  --surface-tint: rgba(229, 185, 92, 0.15);
+  --surface-tint-border: rgba(246, 216, 137, 0.34);
+  --sidebar-bg: rgba(10, 10, 14, 0.94);
+  --topbar-bg: rgba(14, 14, 20, 0.86);
+
+  --border-outer: rgba(229, 185, 92, 0.22);
+  --border-glow: rgba(246, 216, 137, 0.48);
+  --glass-shadow:
+    0 18px 44px -10px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 236, 188, 0.12);
+  --glass-shadow-hover:
+    0 22px 50px -10px rgba(229, 185, 92, 0.24),
+    inset 0 1px 0 rgba(255, 236, 188, 0.25);
+
+  --text-primary: #f5f3ef;
+  --text-secondary: #d7d1c7;
+  --text-muted: #a39c8e;
+  --text-subtle: #787266;
+  --sdupsl-blue: #e5b95c;
+  --sdupsl-gold: #f6d889;
+
+  --el-color-primary: #e5b95c;
+  --el-color-primary-light-3: #ecc97d;
+  --el-color-primary-light-5: #f2da9f;
+  --el-color-primary-light-7: rgba(229, 185, 92, 0.36);
+  --el-color-primary-light-8: rgba(229, 185, 92, 0.24);
+  --el-color-primary-light-9: rgba(229, 185, 92, 0.15);
+  --el-color-primary-dark-2: #c49538;
+  --van-primary-color: #e5b95c;
+}
+
+/* --------------------------------------------------------------------------
+   6. 深空星云 · 霓虹幻彩 (Deep-Space Nebula & Iridescent Neon — 赛博全息先锋)
+   -------------------------------------------------------------------------- */
+html[data-aura='cyber'] {
+  color-scheme: dark;
+  --aura-primary: #22d3ee;
+  --aura-primary-deep: #2563eb;
+  --aura-secondary: #a855f7;
+  --aura-tertiary: #ec4899;
+  --aura-btn-grad: linear-gradient(135deg, #06b6d4 0%, #3b82f6 50%, #9333ea 100%);
+  --aura-btn-text: #ffffff;
+  --aura-banner-grad: linear-gradient(135deg, #070d29 0%, #141e54 52%, #2b1352 100%);
+  --aura-badge-grad: linear-gradient(140deg, #22d3ee 0%, #a855f7 100%);
+  --aura-badge-text: #ffffff;
+  --aura-nav-active: linear-gradient(95deg, rgba(34, 211, 238, 0.28), rgba(168, 85, 247, 0.22));
+  --aura-nav-ring: rgba(34, 211, 238, 0.5);
+
+  --aura-orb-1: rgba(34, 211, 238, 0.22);
+  --aura-orb-2: rgba(168, 85, 247, 0.22);
+  --aura-orb-3: rgba(59, 130, 246, 0.2);
+  --aura-canvas-pattern:
+    linear-gradient(rgba(34, 211, 238, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(168, 85, 247, 0.055) 1px, transparent 1px);
+  --aura-canvas-size: 36px 36px;
+
+  --bg-app: #050816;
+  --bg-surface: rgba(12, 19, 44, 0.82);
+  --bg-surface-strong: rgba(15, 24, 54, 0.95);
+  --bg-subtle: rgba(21, 33, 70, 0.76);
+  --surface-elevated: rgba(17, 27, 60, 0.9);
+  --surface-tint: rgba(34, 211, 238, 0.14);
+  --surface-tint-border: rgba(34, 211, 238, 0.36);
+  --sidebar-bg: rgba(5, 9, 25, 0.93);
+  --topbar-bg: rgba(8, 14, 35, 0.84);
+
+  --border-outer: rgba(56, 189, 248, 0.26);
+  --border-glow: rgba(34, 211, 238, 0.58);
+  --glass-shadow:
+    0 18px 44px -10px rgba(0, 0, 0, 0.68),
+    0 0 24px -8px rgba(34, 211, 238, 0.14),
+    inset 0 1px 0 rgba(125, 211, 252, 0.18);
+  --glass-shadow-hover:
+    0 22px 50px -10px rgba(34, 211, 238, 0.3),
+    0 0 28px -4px rgba(168, 85, 247, 0.25),
+    inset 0 1px 0 rgba(186, 230, 253, 0.35);
+
+  --text-primary: #eef6ff;
+  --text-secondary: #cbddf5;
+  --text-muted: #8ea7cc;
+  --text-subtle: #5f7aa3;
+  --sdupsl-blue: #22d3ee;
+  --sdupsl-gold: #a855f7;
+
+  --el-color-primary: #22d3ee;
+  --el-color-primary-light-3: #5eead4;
+  --el-color-primary-light-5: #67e8f9;
+  --el-color-primary-light-7: rgba(34, 211, 238, 0.36);
+  --el-color-primary-light-8: rgba(34, 211, 238, 0.24);
+  --el-color-primary-light-9: rgba(34, 211, 238, 0.15);
+  --el-color-primary-dark-2: #06b6d4;
+  --van-primary-color: #22d3ee;
+}
+
+/* --------------------------------------------------------------------------
+   暗色双主题（曜石黑金 + 深空星云）全套 Element Plus & 状态色彩深度映射
+   -------------------------------------------------------------------------- */
+html[data-mode='dark'] {
+  --border-hairline: var(--border-outer);
+  --border-dashed: rgba(148, 163, 184, 0.24);
+
+  --status-ok-bg: rgba(16, 185, 129, 0.16);
+  --status-ok-border: rgba(52, 211, 153, 0.34);
+  --status-ok-text: #6ee7b7;
+
+  --status-warn-bg: rgba(245, 158, 11, 0.16);
+  --status-warn-border: rgba(251, 191, 36, 0.34);
+  --status-warn-text: #fcd34d;
+
+  --status-danger-bg: rgba(239, 68, 68, 0.16);
+  --status-danger-border: rgba(248, 113, 113, 0.34);
+  --status-danger-text: #fca5a5;
+
+  /* 暗色主题下教师专属红章点评框（深绯漆金印鉴质感，告别刺眼白底） */
+  --stamp-bg: linear-gradient(135deg, rgba(127, 29, 29, 0.32) 0%, rgba(69, 10, 10, 0.42) 100%);
+  --stamp-border: rgba(248, 113, 113, 0.36);
+  --stamp-accent: #f87171;
+  --stamp-seal-bg: rgba(220, 38, 38, 0.16);
+  --stamp-title: #fca5a5;
+  --stamp-text: #fde8e8;
+  --stamp-time: #fca5a5;
+
+  --el-bg-color: var(--bg-surface-strong);
+  --el-bg-color-page: var(--bg-app);
+  --el-bg-color-overlay: var(--bg-surface-strong);
+  --el-text-color-primary: var(--text-primary);
+  --el-text-color-regular: var(--text-secondary);
+  --el-text-color-secondary: var(--text-muted);
+  --el-text-color-placeholder: var(--text-subtle);
+  --el-text-color-disabled: var(--text-muted);
+
+  --el-border-color: var(--border-outer);
+  --el-border-color-light: rgba(148, 163, 184, 0.2);
+  --el-border-color-lighter: rgba(148, 163, 184, 0.14);
+  --el-border-color-extra-light: rgba(148, 163, 184, 0.09);
+  --el-border-color-dark: rgba(148, 163, 184, 0.32);
+
+  --el-fill-color: var(--bg-subtle);
+  --el-fill-color-light: var(--bg-subtle);
+  --el-fill-color-lighter: rgba(255, 255, 255, 0.05);
+  --el-fill-color-extra-light: rgba(255, 255, 255, 0.03);
+  --el-fill-color-dark: rgba(255, 255, 255, 0.1);
+  --el-fill-color-blank: rgba(12, 15, 26, 0.68);
+
+  --el-disabled-bg-color: rgba(255, 255, 255, 0.045);
+  --el-disabled-text-color: var(--text-secondary);
+  --el-disabled-border-color: rgba(148, 163, 184, 0.18);
+
+  --el-color-success-light-8: rgba(16, 185, 129, 0.24);
+  --el-color-success-light-9: rgba(16, 185, 129, 0.14);
+  --el-color-warning-light-8: rgba(245, 158, 11, 0.24);
+  --el-color-warning-light-9: rgba(245, 158, 11, 0.15);
+  --el-color-danger-light-8: rgba(239, 68, 68, 0.24);
+  --el-color-danger-light-9: rgba(239, 68, 68, 0.15);
+  --el-color-info-light-8: rgba(148, 163, 184, 0.22);
+  --el-color-info-light-9: rgba(148, 163, 184, 0.13);
+
+  --el-mask-color: rgba(4, 6, 14, 0.78);
+
+  --van-background: var(--bg-app);
+  --van-background-2: var(--bg-surface-strong);
+  --van-text-color: var(--text-primary);
+  --van-text-color-2: var(--text-secondary);
+  --van-text-color-3: var(--text-muted);
+  --van-border-color: var(--border-outer);
+  --van-tabbar-background: var(--bg-surface-strong);
+  --van-tabbar-item-text-color: var(--text-muted);
+  --van-tabbar-item-active-background: transparent;
+}
+
+/* ==========================================================================
+   View Transitions API — 触点中心圆形纯裁切扩散主题切换（零缩放 · 零淡入重影 · 文字图标零改变）
+   ========================================================================== */
+::view-transition-group(root) {
+  animation: none !important;
+}
+
+::view-transition-image-pair(root) {
+  isolation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none !important;
+  mix-blend-mode: normal !important;
+  transform: none !important;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* 扩散裁切期间冻结一切过渡与关键帧位移，确保新旧快照像素级 1:1 绝对对齐 */
+html.is-theme-rippling,
+html.is-theme-rippling *,
+html.is-theme-rippling *::before,
+html.is-theme-rippling *::after {
+  transition: none !important;
+  animation-play-state: paused !important;
+}
+
+/* ==========================================================================
+   全局排版、滚动条与基础元素
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-app);
+  background-image: var(--aura-canvas-pattern);
+  background-size: var(--aura-canvas-size);
+  color: var(--text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+code {
+  background: var(--surface-tint);
+  color: var(--aura-primary);
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 0.88em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.38);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.65);
+}
+
+/* ==================== 景深路由转场动画 ==================== */
+.page-fade-enter-active {
+  transition:
+    opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.page-fade-leave-active {
+  transition:
+    opacity 0.16s cubic-bezier(0.4, 0, 1, 1),
+    transform 0.16s cubic-bezier(0.4, 0, 1, 1);
+}
+
+.page-fade-enter-from {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.page-fade-leave-to {
+  opacity: 0;
+  transform: translateY(-5px);
+}
+
+/* ==================== 全站业务主容器统一磨砂玻璃与主题感应 ==================== */
+.el-card,
+.panel-card,
+.card,
+.filter-card,
+.top-bar,
+.top-bar-card,
+.header-card,
+.timeline-wrap,
+.logs-panel,
+.roster-card,
+.empty-classes-card,
+.module-card,
+.res-card,
+.topic-sidebar,
+.composer-card,
+.post-card,
+.event-card,
+.crawl-card,
+.my-card,
+.log-card,
+.log-row-card,
+.stat-card,
+.stat-box,
+.cls-card,
+.kpi-card,
+.chart-card,
+.milestone-card {
+  background: var(--bg-surface) !important;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-outer) !important;
+  box-shadow: var(--glass-shadow) !important;
+  border-radius: 16px !important;
+  color: var(--text-primary);
+  transition:
+    transform 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.26s ease;
+}
+
+.res-card:hover,
+.post-card:hover,
+.event-card:hover,
+.crawl-card:hover,
+.log-card:hover,
+.log-row-card:hover,
+.stat-card:hover,
+.stat-box:hover,
+.cls-card:hover,
+.kpi-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-glow) !important;
+  box-shadow: var(--glass-shadow-hover) !important;
+}
+
+/* 全站横幅、手册封面、话题头卡与导入中心头卡统一跟随当前主题特色深邃渐变 */
+.cover-preview-card,
+.holo-pass-banner,
+.topic-hero-card,
+.import-center-card,
+.grade-banner {
+  background: var(--aura-banner-grad) !important;
+  border: 1px solid var(--border-outer) !important;
+  box-shadow: var(--glass-shadow-hover) !important;
+  color: #ffffff !important;
+}
+
+.cover-preview-card h1,
+.cover-preview-card h2,
+.cover-preview-card h3,
+.topic-hero-card .th-title,
+.topic-hero-card .th-prompt,
+.import-center-card .sec-title,
+.import-center-card .sec-desc,
+.grade-banner strong {
+  color: #ffffff !important;
+}
+
+/* ==================== Element Plus 表单、标签、弹窗与下拉浮层暗色/多主题适配 ==================== */
+.el-button {
+  border-radius: 10px !important;
+  font-weight: 600;
+  transition:
+    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.24s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease !important;
+}
+
+.el-button--primary:not(.is-plain):not(.is-link):not(.is-text) {
+  position: relative;
+  overflow: hidden;
+  background: var(--aura-btn-grad) !important;
+  color: var(--aura-btn-text) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow: 0 6px 18px -4px var(--border-glow);
+}
+
+.el-button--primary:not(.is-plain):not(.is-link):not(.is-text):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px -4px var(--border-glow);
+}
+
+html[data-mode='dark'] .el-button--default:not(.is-text):not(.is-link) {
+  background: var(--bg-subtle);
+  border-color: var(--border-outer);
+  color: var(--text-primary);
+}
+
+html[data-mode='dark'] .el-button--default:not(.is-text):not(.is-link):hover {
+  border-color: var(--aura-primary);
+  color: var(--aura-primary);
+}
+
+html[data-mode='dark'] .el-input__wrapper,
+html[data-mode='dark'] .el-select__wrapper,
+html[data-mode='dark'] .el-textarea__inner {
+  background-color: rgba(10, 14, 26, 0.62) !important;
+  box-shadow: 0 0 0 1px var(--border-outer) inset !important;
+  color: var(--text-primary) !important;
+}
+
+html[data-mode='dark'] .el-input.is-disabled .el-input__wrapper,
+html[data-mode='dark'] .el-textarea.is-disabled .el-textarea__inner {
+  background-color: rgba(255, 255, 255, 0.04) !important;
+  color: var(--text-secondary) !important;
+  -webkit-text-fill-color: var(--text-secondary) !important;
+}
+
+html[data-mode='dark'] .el-radio__input.is-disabled + span.el-radio__label,
+html[data-mode='dark'] .el-checkbox__input.is-disabled + span.el-checkbox__label {
+  color: var(--text-secondary) !important;
+}
+
+html[data-mode='dark'] .el-radio__input.is-disabled.is-checked .el-radio__inner {
+  background-color: var(--aura-primary) !important;
+  border-color: var(--aura-primary) !important;
+}
+
+html[data-mode='dark'] .el-radio__input.is-disabled.is-checked .el-radio__inner::after {
+  background-color: var(--aura-btn-text) !important;
+}
+
+html[data-mode='dark'] .el-popper.is-light {
+  background: var(--bg-surface-strong) !important;
+  border: 1px solid var(--border-outer) !important;
+  color: var(--text-primary) !important;
+}
+
+html[data-mode='dark'] .el-popper.is-light .el-popper__arrow::before {
+  background: var(--bg-surface-strong) !important;
+  border-color: var(--border-outer) !important;
+}
+
+html[data-mode='dark'] .el-select-dropdown__item {
+  color: var(--text-secondary);
+}
+
+html[data-mode='dark'] .el-select-dropdown__item.is-hovering,
+html[data-mode='dark'] .el-dropdown-menu__item:not(.is-disabled):focus,
+html[data-mode='dark'] .el-dropdown-menu__item:not(.is-disabled):hover {
+  background-color: var(--surface-tint) !important;
+  color: var(--aura-primary) !important;
+}
+
+html[data-mode='dark'] .el-upload-dragger {
+  background-color: var(--bg-subtle) !important;
+  border-color: var(--border-outer) !important;
+}
+
+html[data-mode='dark'] .el-tabs--border-card {
+  background: var(--bg-surface) !important;
+  border-color: var(--border-outer) !important;
+}
+
+html[data-mode='dark'] .el-tabs--border-card > .el-tabs__header {
+  background-color: var(--bg-subtle) !important;
+  border-bottom-color: var(--border-outer) !important;
+}
+
+html[data-mode='dark'] .el-tabs--border-card > .el-tabs__header .el-tabs__item.is-active {
+  background-color: var(--bg-surface) !important;
+  border-right-color: var(--border-outer) !important;
+  border-left-color: var(--border-outer) !important;
+  color: var(--aura-primary) !important;
+}
+
+.el-table {
+  --el-table-bg-color: transparent;
+  --el-table-tr-bg-color: transparent;
+  --el-table-header-bg-color: var(--bg-subtle);
+  --el-table-header-text-color: var(--text-secondary);
+  --el-table-text-color: var(--text-primary);
+  --el-table-border-color: var(--border-outer);
+  --el-table-row-hover-bg-color: var(--surface-tint);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.el-dialog,
+.el-drawer {
+  background: var(--bg-surface-strong) !important;
+  backdrop-filter: blur(28px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
+  border: 1px solid var(--border-outer) !important;
+}
+
+.el-dialog {
+  border-radius: 18px !important;
+  box-shadow: 0 28px 70px -12px rgba(4, 10, 24, 0.38) !important;
+}
+
+.el-dialog__header {
+  padding: 18px 22px 14px !important;
+  margin-right: 0 !important;
+  border-bottom: 1px solid var(--border-outer);
+}
+
+.el-dialog__title {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  color: var(--text-primary) !important;
+}
+
+.el-drawer__header {
+  margin-bottom: 0 !important;
+  padding: 16px 20px !important;
+  border-bottom: 1px solid var(--border-outer);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.el-tag {
+  border-radius: 7px !important;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Lucian UX/UI Prompt (--ux-* Token Bridge -> 6 Real SDUPSL Aura Themes)
+   ========================================================================== */
+:root,
+html[data-mode='light'] {
+  --ux-page: var(--bg-app);
+  --ux-surface: var(--bg-surface-strong);
+  --ux-surface-2: var(--bg-subtle);
+  --ux-surface-3: rgba(148, 163, 184, 0.22);
+  --ux-ink: var(--text-primary);
+  --ux-ink-2: var(--text-secondary);
+  --ux-ink-3: var(--text-muted);
+  --ux-line: var(--border-outer);
+  --ux-line-2: rgba(100, 116, 139, 0.28);
+  --ux-accent: var(--aura-primary);
+  --ux-accent-2: var(--aura-secondary);
+  --ux-accent-soft: var(--surface-tint);
+  --ux-accent-ink: var(--aura-btn-text);
+  --ux-mint: #10b981;
+  --ux-warn: #d97706;
+  --ux-danger: #e11d48;
+  --ux-glass: var(--bg-surface);
+  --ux-glass-line: rgba(255, 255, 255, 0.86);
+  --ux-shadow: rgba(15, 23, 42, 0.1);
+  --ux-shadow-strong: rgba(15, 23, 42, 0.24);
+  --ux-grad: var(--aura-btn-grad);
+  --ux-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ux-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+
+html[data-mode='dark'] {
+  --ux-page: var(--bg-app);
+  --ux-surface: var(--bg-surface-strong);
+  --ux-surface-2: var(--bg-subtle);
+  --ux-surface-3: rgba(255, 255, 255, 0.12);
+  --ux-ink: var(--text-primary);
+  --ux-ink-2: var(--text-secondary);
+  --ux-ink-3: var(--text-muted);
+  --ux-line: var(--border-outer);
+  --ux-line-2: rgba(255, 255, 255, 0.2);
+  --ux-accent: var(--aura-primary);
+  --ux-accent-2: var(--aura-secondary);
+  --ux-accent-soft: var(--surface-tint);
+  --ux-accent-ink: var(--aura-btn-text);
+  --ux-mint: #34d399;
+  --ux-warn: #fbbf24;
+  --ux-danger: #fb7185;
+  --ux-glass: var(--bg-surface);
+  --ux-glass-line: rgba(255, 255, 255, 0.18);
+  --ux-shadow: rgba(0, 0, 0, 0.46);
+  --ux-shadow-strong: rgba(0, 0, 0, 0.74);
+  --ux-grad: var(--aura-btn-grad);
+  --ux-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ux-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+
+.ux,
+.ux *,
+.ux *::before,
+.ux *::after {
+  box-sizing: border-box;
+}
+
+.ux {
+  font-family: inherit;
+  color: var(--ux-ink);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overflow-wrap: break-word;
+}
+
+:where(.ux) :is(button, input, textarea, select) {
+  font: inherit;
+  color: inherit;
+}
+
+:where(.ux) button {
+  cursor: pointer;
+}
+
+.ux :focus-visible {
+  outline: 2px solid var(--ux-accent);
+  outline-offset: 3px;
+}
+
+.ux [hidden] {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ux,
+  .ux *,
+  .ux *::before,
+  .ux *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

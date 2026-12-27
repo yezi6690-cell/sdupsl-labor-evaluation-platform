@@ -1,0 +1,22 @@
+#!/bin/sh
+set -e
+
+BASE_DIR="$(cd "$(dirname "$0")" && pwd)"
+PROPS_FILE="$BASE_DIR/.mvn/wrapper/maven-wrapper.properties"
+DIST_URL="$(grep '^distributionUrl=' "$PROPS_FILE" | cut -d'=' -f2- | sed 's/\\:/:/g' | tr -d '\r')"
+ZIP_NAME="$(basename "$DIST_URL")"
+DIST_NAME="${ZIP_NAME%-bin.zip}"
+M2_HOME="${MAVEN_USER_HOME:-$HOME/.m2}"
+WRAPPER_DIR="$M2_HOME/wrapper/dists/$DIST_NAME"
+MVN_BIN="$WRAPPER_DIR/$DIST_NAME/bin/mvn"
+
+if [ ! -x "$MVN_BIN" ]; then
+  mkdir -p "$WRAPPER_DIR"
+  echo "Downloading Apache Maven from $DIST_URL ..."
+  curl -fsSL "$DIST_URL" -o "$WRAPPER_DIR/$ZIP_NAME"
+  unzip -q -o "$WRAPPER_DIR/$ZIP_NAME" -d "$WRAPPER_DIR"
+  rm -f "$WRAPPER_DIR/$ZIP_NAME"
+  chmod +x "$MVN_BIN"
+fi
+
+exec "$MVN_BIN" "$@"
