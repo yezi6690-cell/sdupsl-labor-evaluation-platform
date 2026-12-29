@@ -18,5 +18,9 @@ frontend/*.local
 # Docker local volumes if mounted locally
 .docker-data/
 
+# Local environment overrides (keep .env.example tracked)
+.env
+.env.local
+
 # Local AI agent workspace skills cache
 .agents/

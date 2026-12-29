@@ -109,6 +109,7 @@ public class MinioFileService {
         }
 
         String publicBase = minioProperties.getPublicEndpoint();
+        publicBase = publicBase == null ? "" : publicBase.trim();
         if (publicBase.endsWith("/")) {
             publicBase = publicBase.substring(0, publicBase.length() - 1);
         }
@@ -190,6 +191,7 @@ public class MinioFileService {
             throw new BusinessException(500, "导出产物写入对象存储失败");
         }
         String publicBase = minioProperties.getPublicEndpoint();
+        publicBase = publicBase == null ? "" : publicBase.trim();
         if (publicBase.endsWith("/")) {
             publicBase = publicBase.substring(0, publicBase.length() - 1);
         }
@@ -263,6 +265,7 @@ public class MinioFileService {
                 bucketVerified = true;
             } catch (Exception e) {
                 log.warn("Could not auto-verify MinIO bucket '{}': {}", bucket, e.getMessage());
+                throw new BusinessException(500, "MinIO 存储桶尚未就绪: " + e.getMessage());
             }
         }
     }

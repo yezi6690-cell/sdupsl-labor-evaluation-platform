@@ -586,7 +586,11 @@ function replaceResource(updated: CourseResourceItem) {
 }
 
 function buildKkFileViewUrl(fileUrl: string): string {
-  const bytes = new TextEncoder().encode(fileUrl)
+  const fullUrl =
+    fileUrl.startsWith('http://') || fileUrl.startsWith('https://')
+      ? fileUrl
+      : `${window.location.origin}${fileUrl.startsWith('/') ? '' : '/'}${fileUrl}`
+  const bytes = new TextEncoder().encode(fullUrl)
   let binary = ''
   bytes.forEach((b) => {
     binary += String.fromCharCode(b)

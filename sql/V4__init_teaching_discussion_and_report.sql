@@ -159,7 +159,7 @@ INSERT INTO `edu_resource`
   (`id`, `teacher_id`, `semester_code`, `res_type`, `title`, `description`, `url`, `file_ext`, `file_size`, `target_class_ids`, `is_required`, `view_count`, `status`)
 VALUES
   (1, 2, '2026-2027-1', 'VIDEO_LINK', '智慧树《新时代大学生劳动教育与法治修养》专题公开课', '请法学1班、2班同学结合课程前四章内容完成视频学习，并重点思考法治实践中的工匠精神与职业伦理。', 'https://www.zhihuishu.com/', NULL, 0, '[1, 2]', 1, 1, 1),
-  (2, 2, '2026-2027-1', 'FILE', '山东政法学院《劳动修养评价手册》填写规范与优秀案例导学.pdf', '涵盖理论感悟、日常/服务/专业三类实践撰写要点、全角标点规范及个人增值材料整理清单，支持网页端在线阅读。', 'http://localhost:9000/labor-files/courseware/seed_labor_guide.pdf', 'pdf', 524288, '[1, 2]', 1, 1, 1);
+  (2, 2, '2026-2027-1', 'FILE', '山东政法学院《劳动修养评价手册》填写规范与优秀案例导学.pdf', '涵盖理论感悟、日常/服务/专业三类实践撰写要点、全角标点规范及个人增值材料整理清单，支持网页端在线阅读。', '/labor-files/courseware/seed_labor_guide.pdf', 'pdf', 524288, '[1, 2]', 1, 1, 1);
 
 -- 8.2 学习进度预置：法学1班 王明远(id=4) 已学习资源1
 INSERT INTO `edu_resource_progress`
@@ -177,7 +177,7 @@ VALUES
 INSERT INTO `disc_post`
   (`id`, `topic_id`, `student_id`, `class_id`, `content`, `image_urls`, `is_pinned`, `is_featured`, `teacher_comment`, `teacher_comment_at`, `like_count`, `reply_count`)
 VALUES
-  (1, 1, 4, 1, '周末随法学院志愿服务队前往茂岭山社区开展“民法典护航银龄生活”普法宣讲。我们提前印制了大字版防诈骗折页，并协助十余位社区老人安装开启国家反诈中心来电预警。在与居民面对面交流中，我深刻体会到法条只有真正回应群众急难愁盼，才具备直抵人心的力量。', '["http://localhost:9000/labor-files/handbook_img/seed_service_1.jpg"]', 1, 1, '案例鲜活、思考真切，能够紧扣老年居民反诈痛点将民法典知识通俗化表达，是法学专业与服务劳动深度融合的典范！', '2026-10-19 10:15:00', 1, 2);
+  (1, 1, 4, 1, '周末随法学院志愿服务队前往茂岭山社区开展“民法典护航银龄生活”普法宣讲。我们提前印制了大字版防诈骗折页，并协助十余位社区老人安装开启国家反诈中心来电预警。在与居民面对面交流中，我深刻体会到法条只有真正回应群众急难愁盼，才具备直抵人心的力量。', '["/labor-files/handbook_img/seed_service_1.jpg"]', 1, 1, '案例鲜活、思考真切，能够紧扣老年居民反诈痛点将民法典知识通俗化表达，是法学专业与服务劳动深度融合的典范！', '2026-10-19 10:15:00', 1, 2);
 
 INSERT INTO `disc_reply`
   (`id`, `post_id`, `topic_id`, `user_id`, `role_type`, `parent_reply_id`, `reply_to_user_id`, `content`)

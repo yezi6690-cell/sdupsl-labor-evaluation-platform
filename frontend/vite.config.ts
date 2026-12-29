@@ -20,6 +20,10 @@ export default defineConfig({
       '/api': {
         target: process.env.VITE_API_PROXY_TARGET || 'http://localhost:8080',
         changeOrigin: true
+      },
+      '/labor-files': {
+        target: process.env.VITE_MINIO_PROXY_TARGET || 'http://localhost:9000',
+        changeOrigin: true
       }
     }
   },

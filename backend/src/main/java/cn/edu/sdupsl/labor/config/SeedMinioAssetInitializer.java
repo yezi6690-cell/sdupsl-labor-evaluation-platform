@@ -51,10 +51,25 @@ public class SeedMinioAssetInitializer implements ApplicationRunner {
     @Override
     public void run(ApplicationArguments args) {
         try {
-            minioFileService.ensureDefaultBucket();
             Map<String, byte[]> generatedAssets = buildAllBinaryAssets();
-            uploadMissingAssetsToMinio(generatedAssets);
-            exportPhysicalDemoAssetPack(generatedAssets);
+            boolean synced = false;
+            for (int attempt = 1; attempt <= 15; attempt++) {
+                try {
+                    minioFileService.ensureDefaultBucket();
+                    uploadMissingAssetsToMinio(generatedAssets);
+                    synced = true;
+                    break;
+                } catch (Exception minioEx) {
+                    log.info("Waiting for MinIO service readiness (attempt {}/15): {}", attempt, minioEx.getMessage());
+                    Thread.sleep(2000L);
+                }
+            }
+            if (!synced) {
+                log.warn("MinIO did not become ready within 30s; showcase media sync skipped.");
+            }
+            if (!"false".equalsIgnoreCase(System.getenv("EXPORT_LOCAL_DEMO_PACK"))) {
+                exportPhysicalDemoAssetPack(generatedAssets);
+            }
         } catch (Exception ex) {
             log.warn("Showcase asset initialization encountered an issue: {}", ex.getMessage(), ex);
         }
@@ -1003,7 +1018,10 @@ public class SeedMinioAssetInitializer implements ApplicationRunner {
     }
 
     private Font pickCjkFont(int style, int size) {
-        for (String name : new String[]{"Microsoft YaHei", "SimHei", "PingFang SC", "Noto Sans CJK SC", "SansSerif"}) {
+        for (String name : new String[]{
+                "Microsoft YaHei", "SimHei", "PingFang SC",
+                "WenQuanYi Zen Hei", "WenQuanYi Micro Hei", "Noto Sans CJK SC", "SansSerif"
+        }) {
             Font f = new Font(name, style, size);
             if (f.canDisplay('山') && f.canDisplay('政')) {
                 return f;

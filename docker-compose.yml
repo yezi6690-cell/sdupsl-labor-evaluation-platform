@@ -11,6 +11,7 @@ services:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root123456}
       MYSQL_ROOT_HOST: "%"
       MYSQL_DATABASE: sdupsl_labor
+      LANG: C.UTF-8
       TZ: Asia/Shanghai
     command:
       - --character-set-server=utf8mb4
@@ -21,16 +22,16 @@ services:
       - ./sql:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${MYSQL_ROOT_PASSWORD:-root123456}"]
-      interval: 10s
+      interval: 8s
       timeout: 5s
-      retries: 10
+      retries: 15
 
   redis:
     image: redis:7.2-alpine
     container_name: sdupsl-labor-redis
     restart: unless-stopped
     ports:
-      - "6379:6379"
+      - "${REDIS_HOST_PORT:-6379}:6379"
     environment:
       TZ: Asia/Shanghai
     command: ["redis-server", "--appendonly", "yes"]
@@ -38,9 +39,9 @@ services:
       - redis_data:/data
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
-      interval: 10s
+      interval: 8s
       timeout: 5s
-      retries: 5
+      retries: 8
 
   minio:
     image: cgr.dev/chainguard/minio:latest
@@ -48,8 +49,8 @@ services:
     user: "0:0"
     restart: unless-stopped
     ports:
-      - "9000:9000"
-      - "9001:9001"
+      - "${MINIO_API_PORT:-9000}:9000"
+      - "${MINIO_CONSOLE_PORT:-9001}:9001"
     environment:
       MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
       MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin123}
@@ -58,14 +59,64 @@ services:
     volumes:
       - minio_data:/data
 
-  # 可选 Office 课件（PPT/PPTX/DOC/DOCX）在线预览服务；启动命令：docker compose --profile preview up -d
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: sdupsl-labor-backend
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio:
+        condition: service_started
+    ports:
+      - "${BACKEND_PORT:-8080}:8080"
+    environment:
+      TZ: Asia/Shanghai
+      MYSQL_HOST: mysql
+      MYSQL_PORT: 3306
+      MYSQL_DB: sdupsl_labor
+      MYSQL_USER: root
+      MYSQL_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root123456}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      MINIO_ENDPOINT: http://minio:9000
+      MINIO_PUBLIC_ENDPOINT: ${MINIO_PUBLIC_ENDPOINT:-}
+      MINIO_ACCESS_KEY: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_SECRET_KEY: ${MINIO_ROOT_PASSWORD:-minioadmin123}
+      MINIO_BUCKET: labor-files
+      CRAWLER_SCHEDULE_ENABLED: ${CRAWLER_SCHEDULE_ENABLED:-true}
+      EXPORT_LOCAL_DEMO_PACK: "false"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/v3/api-docs"]
+      start_period: 35s
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: sdupsl-labor-frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${WEB_PORT:-5173}:80"
+
+  # 可选 Office 课件（PPT/PPTX/DOC/DOCX）在线预览服务；启动命令：docker compose --profile preview up -d --build
   kkfileview:
     image: keking/kkfileview:4.4.0
     container_name: sdupsl-labor-kkfileview
     profiles: ["preview"]
     restart: unless-stopped
     ports:
-      - "8012:8012"
+      - "${KKFILEVIEW_PORT:-8012}:8012"
     environment:
       TZ: Asia/Shanghai
       KK_OFFICE_PREVIEW_TYPE: image

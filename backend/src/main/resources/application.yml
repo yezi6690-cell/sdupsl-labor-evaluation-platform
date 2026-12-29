@@ -48,10 +48,10 @@ sa-token:
   is-log: false
   is-print: false
 
-# MinIO 对象存储配置
+# MinIO 对象存储配置（public-endpoint 默认留空输出同源相对路径 /labor-files/...，由 Vite 或 Nginx 统一反代，兼容本机、局域网手机与任意云服务器 IP/域名）
 minio:
   endpoint: ${MINIO_ENDPOINT:http://localhost:9000}
-  public-endpoint: ${MINIO_PUBLIC_ENDPOINT:http://localhost:9000}
+  public-endpoint: ${MINIO_PUBLIC_ENDPOINT:}
   access-key: ${MINIO_ACCESS_KEY:minioadmin}
   secret-key: ${MINIO_SECRET_KEY:minioadmin123}
   bucket-name: ${MINIO_BUCKET:labor-files}
